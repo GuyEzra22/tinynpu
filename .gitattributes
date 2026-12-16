@@ -1,0 +1,4 @@
+# Store every text file in Git with the same line endings (LF)
+* text=auto
+# Shell scripts must keep LF, even on Windows
+*.sh text eol=lf
