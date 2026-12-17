@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "common/tensor.hpp"
+#include "test_helper.hpp"
 
 // Tests for src/common/tensor.hpp, grouped by what they cover:
 //   DType            - the free functions bytesPerElement and dtypeName
@@ -11,6 +12,7 @@
 //   TensorElement    - reading and writing elements with element_I8 / element_I32 / element_F32
 //   TensorPosition   - position(row, col), the 2D -> flat index helper
 //   TensorErrors     - error messages carry the numbers needed to find the problem
+//   TestHelpers      - make_f32 / make_i8 from test_helper.hpp
 // Run one group with:  ./build/unit_tests --gtest_filter='TensorPosition*'
 //
 // Note: static_cast<tnpu::DType>(99) builds a fake DType that isn't F32, I32 or I8.
@@ -379,4 +381,20 @@ TEST(TensorErrors, BadColMessageNamesColAndShape) {
 TEST(TensorErrors, UnknownDTypeMessageShowsTheValue) {
     std::string msg = messageOf<std::invalid_argument>([] { tnpu::dtypeName(static_cast<tnpu::DType>(99)); });
     EXPECT_TRUE(contains(msg, "99")) << msg;
+}
+
+// ---------- Test helpers (test_helper.hpp) ----------
+
+TEST(TestHelpers, MakeFillsValuesInRowMajorOrder) {
+    // Values are given row by row, so the last value lands in the last cell.
+    tnpu::Tensor f = make_f32({2,3}, {1, 2, 3, 4, 5, 6});
+    tnpu::Tensor q = make_i8({2,2}, {10, 20, 30, 40});
+
+    EXPECT_EQ(f.dtype(), tnpu::DType::F32);
+    EXPECT_FLOAT_EQ(f.element_F32(f.position(0, 0)), 1.0f);
+    EXPECT_FLOAT_EQ(f.element_F32(f.position(1, 2)), 6.0f);
+
+    EXPECT_EQ(q.dtype(), tnpu::DType::I8);
+    EXPECT_EQ(q.element_I8(q.position(0, 1)), 20);
+    EXPECT_EQ(q.element_I8(q.position(1, 1)), 40);
 }
