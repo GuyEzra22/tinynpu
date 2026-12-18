@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="TinyNPU architecture: Python training produces weights; the C++ quantizer, compiler and simulator turn them into a prediction and a cycle count; the golden model must match; everything is built on the Tensor core">
+<style>.s{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#8b949e" stroke-width="1.6"/></marker></defs>
+<rect width="820" height="340" rx="18" fill="#0d1117"/>
+<rect x="30" y="28" width="170" height="56" rx="10" fill="#161b22" stroke="#484f58"/>
+<text class="s" x="115.0" y="52.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Python training</text>
+<text class="s" x="115.0" y="71.0" fill="#8b949e" font-size="11.5" text-anchor="middle">once, outside C++</text>
+<path d="M200 56 L236 56" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="240" y="28" width="150" height="56" rx="10" fill="#161b22" stroke="#484f58"/>
+<text class="s" x="315.0" y="52.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Weights file</text>
+<text class="s" x="315.0" y="71.0" fill="#8b949e" font-size="11.5" text-anchor="middle">float32</text>
+<path d="M315 84 L315 104 L105 104 L105 126" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="30" y="128" width="150" height="60" rx="10" fill="#1c2128" stroke="#30363d"/>
+<text class="s" x="105.0" y="154.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Quantizer</text>
+<text class="s" x="105.0" y="173.0" fill="#6e7681" font-size="11.5" text-anchor="middle">float32 to int8</text>
+<path d="M180 158 L216 158" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="220" y="128" width="150" height="60" rx="10" fill="#1c2128" stroke="#30363d"/>
+<text class="s" x="295.0" y="154.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Tiling compiler</text>
+<text class="s" x="295.0" y="173.0" fill="#6e7681" font-size="11.5" text-anchor="middle">tiles + schedule</text>
+<path d="M370 158 L406 158" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="410" y="128" width="170" height="60" rx="10" fill="#1c2128" stroke="#30363d"/>
+<text class="s" x="495.0" y="154.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Cycle simulator</text>
+<text class="s" x="495.0" y="173.0" fill="#6e7681" font-size="11.5" text-anchor="middle">DMA · SRAM · 8×8 MACs</text>
+<path d="M580 158 L616 158" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="620" y="128" width="170" height="60" rx="10" fill="#161b22" stroke="#484f58"/>
+<text class="s" x="705.0" y="154.0" fill="#c9d1d9" font-size="14" font-weight="600" text-anchor="middle">Prediction</text>
+<text class="s" x="705.0" y="173.0" fill="#8b949e" font-size="11.5" text-anchor="middle">digit + cycle count</text>
+<rect x="220" y="226" width="360" height="52" rx="10" fill="#2b2111" stroke="#e3b341"/>
+<text class="s" x="400.0" y="248.0" fill="#fde68a" font-size="14" font-weight="600" text-anchor="middle">Golden model</text>
+<text class="s" x="400.0" y="267.0" fill="#e3b341" font-size="11.5" text-anchor="middle">matvec · dense · argmax</text>
+<path d="M580 252 L705 252 L705 190" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#a)"/>
+<text class="s" x="642" y="244" fill="#8b949e" font-size="11.5" text-anchor="middle">must match</text>
+<rect x="30" y="296" width="760" height="30" rx="8" fill="#0f2f2a" stroke="#2fd3b8"/>
+<text class="t" x="410" y="316" fill="#d1fae5" font-size="12.5" text-anchor="middle">TENSOR CORE · shape, dtype, row-major storage, checked access · built and tested</text>
+</svg>
