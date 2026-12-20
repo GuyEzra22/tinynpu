@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="TinyNPU tape-out progress: 3 of 10 blocks done, dense layers in progress">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="TinyNPU tape-out progress: 4 of 10 blocks done, MNIST in progress">
 <style>.t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.s{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}@keyframes p{0%,100%{opacity:1}50%{opacity:.35}}.wip{animation:p 1.6s ease-in-out infinite}@keyframes scan{0%{transform:translateX(0)}100%{transform:translateX(118px)}}.sc{animation:scan 2.4s linear infinite}</style>
 <rect x="0" y="0" width="820" height="300" rx="18" fill="#0d1117"/>
 <rect x="40" y="6" width="10" height="14" rx="2" fill="#c8703a" opacity=".85"/><rect x="40" y="280" width="10" height="14" rx="2" fill="#c8703a" opacity=".85"/>
@@ -29,7 +29,7 @@
 <rect x="765" y="6" width="10" height="14" rx="2" fill="#c8703a" opacity=".85"/><rect x="765" y="280" width="10" height="14" rx="2" fill="#c8703a" opacity=".85"/>
 <rect x="20" y="26" width="780" height="248" rx="12" fill="#161b22" stroke="#30363d"/>
 <text class="t" x="44" y="64" fill="#e6edf3" font-size="22" font-weight="700" letter-spacing="3">TINYNPU</text>
-<text class="s" x="44" y="88" fill="#8b949e" font-size="14">Tape-out progress: 3 of 10 blocks fabricated · dense layers are in the fab right now</text>
+<text class="s" x="44" y="88" fill="#8b949e" font-size="14">Tape-out progress: 4 of 10 blocks fabricated · MNIST is in the fab right now</text>
 <text class="t wip" x="776" y="64" fill="#e3b341" font-size="13" text-anchor="end">● FABRICATING</text>
 <g><rect x="44" y="108" width="134" height="62" rx="8" fill="#0f2f2a" stroke="#2fd3b8"/>
 <text class="t" x="56" y="130" fill="#2fd3b8" font-size="10" letter-spacing="1">DONE</text>
@@ -40,13 +40,13 @@
 <g><rect x="340" y="108" width="134" height="62" rx="8" fill="#0f2f2a" stroke="#2fd3b8"/>
 <text class="t" x="352" y="130" fill="#2fd3b8" font-size="10" letter-spacing="1">DONE</text>
 <text class="s" x="352" y="153" fill="#d1fae5" font-size="14" font-weight="600">matvec</text></g>
-<g><rect x="488" y="108" width="134" height="62" rx="8" fill="#2b2111" stroke="#e3b341" class="wip"/>
-<clipPath id="c3"><rect x="488" y="108" width="134" height="62" rx="8"/></clipPath><rect class="sc" clip-path="url(#c3)" x="488" y="108" width="16" height="62" fill="#e3b341" opacity=".18"/>
-<text class="t" x="500" y="130" fill="#e3b341" font-size="10" letter-spacing="1">IN THE FAB</text>
-<text class="s" x="500" y="153" fill="#fde68a" font-size="14" font-weight="600">Dense + argmax</text></g>
-<g><rect x="636" y="108" width="134" height="62" rx="8" fill="#1c2128" stroke="#30363d"/>
-<text class="t" x="648" y="130" fill="#6e7681" font-size="10" letter-spacing="1">QUEUED</text>
-<text class="s" x="648" y="153" fill="#6e7681" font-size="14" font-weight="600">MNIST, float</text></g>
+<g><rect x="488" y="108" width="134" height="62" rx="8" fill="#0f2f2a" stroke="#2fd3b8"/>
+<text class="t" x="500" y="130" fill="#2fd3b8" font-size="10" letter-spacing="1">DONE</text>
+<text class="s" x="500" y="153" fill="#d1fae5" font-size="14" font-weight="600">Dense + argmax</text></g>
+<g><rect x="636" y="108" width="134" height="62" rx="8" fill="#2b2111" stroke="#e3b341" class="wip"/>
+<clipPath id="c4"><rect x="636" y="108" width="134" height="62" rx="8"/></clipPath><rect class="sc" clip-path="url(#c4)" x="636" y="108" width="16" height="62" fill="#e3b341" opacity=".18"/>
+<text class="t" x="648" y="130" fill="#e3b341" font-size="10" letter-spacing="1">IN THE FAB</text>
+<text class="s" x="648" y="153" fill="#fde68a" font-size="14" font-weight="600">MNIST, float</text></g>
 <g><rect x="44" y="184" width="134" height="62" rx="8" fill="#1c2128" stroke="#30363d"/>
 <text class="t" x="56" y="206" fill="#6e7681" font-size="10" letter-spacing="1">QUEUED</text>
 <text class="s" x="56" y="229" fill="#6e7681" font-size="14" font-weight="600">int8 quantize</text></g>
