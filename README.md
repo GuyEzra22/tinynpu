@@ -8,7 +8,7 @@
 **A neural processing unit, built from the software side.** TinyNPU is a C++ toolchain for a small AI accelerator: a golden reference model, int8 quantization, a tiling compiler, and a cycle-level simulator of the chip itself, with the goal of recognizing handwritten MNIST digits end to end and reporting exactly how many clock cycles it took.
 
 <p align="center">
-  <img src="docs/assets/progress.svg" alt="Tape-out progress: 2 of 10 blocks done, matvec in progress" width="820">
+  <img src="docs/assets/progress.svg" alt="Tape-out progress: 3 of 10 blocks done, dense layers in progress" width="820">
 </p>
 
 > [!NOTE]
@@ -55,14 +55,14 @@ x.element_F32(1) = 3;
 tnpu::Tensor y = tnpu::matvec_f32(W, x);   // one total per store: 22, 21, 23
 ```
 
-That's the operation an AI chip runs all day: one dot product per row. The same function with int8 inputs and int32 results is next.
+That's the operation an AI chip runs all day: one dot product per row. `matvec_i8` does the same with int8 inputs, keeping every sum in int32 so nothing overflows, which is how real NPUs do it. Dense layers are next.
 
 ## Roadmap
 
 - [x] Build system, GoogleTest, CI on Linux and Windows
 - [x] Tensor core: shape, dtype, checked element access, row-major `position(row, col)`
 - [x] `matvec_f32`, the golden float matrix × vector
-- [ ] `matvec_i8`: int8 inputs, int32 accumulation
+- [x] `matvec_i8`: int8 inputs, int32 accumulation
 - [ ] Dense layer, ReLU, argmax
 - [ ] MNIST end to end with the float golden model
 - [ ] int8 quantization, with accuracy before vs after

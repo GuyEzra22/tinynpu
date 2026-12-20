@@ -7,23 +7,23 @@
 tnpu::Tensor tnpu::matvec_f32(const tnpu::Tensor& w, const tnpu::Tensor& x){
 
     if(w.dtype() != tnpu::DType::F32){
-        throw std::invalid_argument("Type error: expected type " + tnpu::dtypeName(tnpu::DType::F32) + " and got " + tnpu::dtypeName(w.dtype()) + " instead");
+        throw std::invalid_argument("matvec_f32: w must be f32, got " + tnpu::dtypeName(w.dtype()));
     }
 
     if(x.dtype() != tnpu::DType::F32){
-        throw std::invalid_argument("Type error: expected type " + tnpu::dtypeName(tnpu::DType::F32) + " and got " + tnpu::dtypeName(x.dtype()) + " instead");
+        throw std::invalid_argument("matvec_f32: x must be f32, got " + tnpu::dtypeName(x.dtype()));
     }
 
     if(w.rank() != 2){
-        throw std::invalid_argument("matvec: w must be 2D, but has rank of " + std::to_string(w.rank()) + " instead");
+        throw std::invalid_argument("matvec_f32: w must be 2D, got rank " + std::to_string(w.rank()));
     }
 
     if(x.rank() != 1){
-        throw std::invalid_argument("matvec: x must be 1D, but has rank of " + std::to_string(x.rank()) + " instead");
+        throw std::invalid_argument("matvec_f32: x must be 1D, got rank " + std::to_string(x.rank()));
     }
 
     if(w.dim(1) != x.dim(0)){
-        throw std::invalid_argument("matvec: w has " + std::to_string(w.dim(1)) + " columns and x got " + std::to_string(x.dim(0)) + " elements");
+        throw std::invalid_argument("matvec_f32: w has " + std::to_string(w.dim(1)) + " columns but x has " + std::to_string(x.dim(0)) + " values (they must match)");
     }
 
     tnpu::Tensor result({w.dim(0)}, tnpu::DType::F32);
@@ -44,23 +44,23 @@ tnpu::Tensor tnpu::matvec_f32(const tnpu::Tensor& w, const tnpu::Tensor& x){
 tnpu::Tensor tnpu::matvec_i8(const tnpu::Tensor& w, const tnpu::Tensor& x){
 
     if(w.dtype() != tnpu::DType::I8){
-        throw std::invalid_argument("Type error: expected type " + tnpu::dtypeName(tnpu::DType::I8) + " and got " + tnpu::dtypeName(w.dtype()) + " instead");
+        throw std::invalid_argument("matvec_i8: w must be i8, got " + tnpu::dtypeName(w.dtype()));
     }
 
     if(x.dtype() != tnpu::DType::I8){
-        throw std::invalid_argument("Type error: expected type " + tnpu::dtypeName(tnpu::DType::I8) + " and got " + tnpu::dtypeName(x.dtype()) + " instead");
+        throw std::invalid_argument("matvec_i8: x must be i8, got " + tnpu::dtypeName(x.dtype()));
     }
 
     if(w.rank() != 2){
-        throw std::invalid_argument("matvec: w must be 2D, but has rank of " + std::to_string(w.rank()) + " instead");
+        throw std::invalid_argument("matvec_i8: w must be 2D, got rank " + std::to_string(w.rank()));
     }
 
     if(x.rank() != 1){
-        throw std::invalid_argument("matvec: x must be 1D, but has rank of " + std::to_string(x.rank()) + " instead");
+        throw std::invalid_argument("matvec_i8: x must be 1D, got rank " + std::to_string(x.rank()));
     }
 
     if(w.dim(1) != x.dim(0)){
-        throw std::invalid_argument("matvec: w has " + std::to_string(w.dim(1)) + " columns and x got " + std::to_string(x.dim(0)) + " elements");
+        throw std::invalid_argument("matvec_i8: w has " + std::to_string(w.dim(1)) + " columns but x has " + std::to_string(x.dim(0)) + " values (they must match)");
     }
 
     tnpu::Tensor result({w.dim(0)}, tnpu::DType::I32);
