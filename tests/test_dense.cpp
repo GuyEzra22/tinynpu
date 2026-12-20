@@ -64,6 +64,32 @@ TEST(Dense, BadWeightsOrInputThrows) {
     EXPECT_THROW(tnpu::dense_f32(w, x, b, tnpu::Activation::None), std::invalid_argument);
 }
 
+TEST(Dense, TwoLayers) {
+    tnpu::Tensor x = make_f32({4}, {1, 2, 0, -1});
+
+    tnpu::Tensor w1 = make_f32({3,4}, { 1, 0,  2, -1,
+                                        0, 1, -1,  1,
+                                       -2, 1,  0,  3});
+    tnpu::Tensor b1 = make_f32({3}, {0, 1, -1});
+
+    tnpu::Tensor w2 = make_f32({2,3}, {1, -1, 2,
+                                       3,  0, 1});
+    tnpu::Tensor b2 = make_f32({2}, {0.5f, -1});
+
+    // layer 1: [2, 1, -3] + b1 = [2, 2, -4] -> ReLU -> [2, 2, 0]
+    tnpu::Tensor h = tnpu::dense_f32(w1, x, b1, tnpu::Activation::ReLU);
+    EXPECT_FLOAT_EQ(h.element_F32(0), 2.0f);
+    EXPECT_FLOAT_EQ(h.element_F32(1), 2.0f);
+    EXPECT_FLOAT_EQ(h.element_F32(2), 0.0f);
+
+    // layer 2: [0, 6] + b2 = [0.5, 5]
+    tnpu::Tensor y = tnpu::dense_f32(w2, h, b2, tnpu::Activation::None);
+    EXPECT_FLOAT_EQ(y.element_F32(0), 0.5f);
+    EXPECT_FLOAT_EQ(y.element_F32(1), 5.0f);
+
+    EXPECT_EQ(tnpu::argmax(y), 1u);
+}
+
 // ---------- argmax ----------
 
 TEST(Argmax, FindsBiggest) {
