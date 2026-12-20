@@ -1,6 +1,9 @@
 # TinyNPU
 
 [![CI](https://github.com/GuyEzra22/tinynpu/actions/workflows/ci.yml/badge.svg)](https://github.com/GuyEzra22/tinynpu/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-GoogleTest-2fd3b8)
+![Status](https://img.shields.io/badge/status-in%20the%20fab-e3b341)
 
 A C++ toolchain for a small AI accelerator (NPU), built step by step.
 
@@ -39,4 +42,4 @@ cmake --build build
 ./build/unit_tests
 ```
 
-Needs CMake 3.20+, Ninja and a C++17 compiler. GoogleTest is downloaded automatically.
+Needs CMake 3.20+, Ninja and a C++20 compiler. GoogleTest is downloaded automatically.
