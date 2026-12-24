@@ -62,7 +62,7 @@ model.fc2.weight.detach().numpy().astype("<f4").tofile("data/weights/fc2_weight.
 model.fc2.bias.detach().numpy().astype("<f4").tofile("data/weights/fc2_bias.bin")
 
 # accuracy, so the C++ result can be compared with it
-with open("data/weights/accuracy.txt", "w") as f:
+with open("data/weights/accuracy.txt", "w", newline="\n") as f:
     f.write(f"{correct} / {len(test_set)}\n")
 
 # full test set for mnist_eval: raw bytes, 784 per image (0-255, NOT divided), 1 per label
