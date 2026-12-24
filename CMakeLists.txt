@@ -19,6 +19,7 @@ add_library(tinynpu_core
   src/common/tensor.cpp
   src/golden/matvec.cpp
   src/golden/dense.cpp
+  src/golden/mnist.cpp
   src/io/load.cpp)
 target_include_directories(tinynpu_core PUBLIC src)
 target_compile_options(tinynpu_core PRIVATE -Wall -Wextra -Wpedantic)
@@ -30,7 +31,8 @@ add_executable(unit_tests
   tests/test_tensor.cpp
   tests/test_matvec.cpp
   tests/test_dense.cpp
-  tests/test_load.cpp)
+  tests/test_load.cpp
+  tests/test_mnist.cpp)
 target_link_libraries(unit_tests PRIVATE tinynpu_core GTest::gtest_main)
 target_compile_options(unit_tests PRIVATE -Wall -Wextra)
 # so tests can find data/weights and data/sample from any folder
